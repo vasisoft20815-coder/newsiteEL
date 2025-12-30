@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeStay | Hotel Management System</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary: #1e3a8a; /* Royal Blue */
+            --secondary: #1e293b; /* Dark Slate */
+            --accent: #d4af37; /* Gold */
+            --bg-body: #f3f4f6;
+            --text-dark: #333;
+            --text-light: #fff;
+            --shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-dark);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background-color: var(--primary);
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .btn-auth {
+            background-color: var(--accent);
+            color: var(--primary);
+            padding: 8px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-btn {
+            padding: 12px 30px;
+            background-color: var(--accent);
+            color: var(--primary);
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            transition: 0.3s;
+        }
+
+        .hero-btn:hover {
+            transform: scale(1.05);
+            background-color: #fff;
+        }
+
+        /* --- SECTIONS --- */
+        .container {
+            padding: 4rem 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 3rem;
+        }
+
+        /* --- ROOM CARDS --- */
+        .room-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .room-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .room-info {
+            padding: 1.5rem;
+        }
+
+        .room-price {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .btn-book {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            margin-top: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-book:hover {
+            background: var(--secondary);
+        }
+
+        /* --- BOOKING FORM --- */
+        .booking-section {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        /* --- MANAGE BOOKINGS --- */
+        #manage-section {
+            display: none; /* Hidden until logged in */
+        }
+
+        .booking-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: var(--shadow);
+        }
+
+        .booking-table th, .booking-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .booking-table th {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-cancel {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        /* --- AUTH MODAL --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 350px;
+            text-align: center;
+        }
+
+        .close-btn {
+            float: right;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        .success-msg {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav>
+        <a href="#" class="logo">LuxeStay</a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#rooms">Rooms</a></li>
+            <li><a href="#booking">Book Now</a></li>
+            <li><a href="#manage" id="nav-manage" style="display:none;">My Bookings</a></li>
+        </ul>
+        <button id="authBtn" class="btn-auth" onclick="toggleAuthModal()">Login / Signup</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero" id="home">
+        <div>
+            <h1>Experience Luxury & Comfort</h1>
+            <p>Your perfect getaway awaits. Book rooms seamlessly online.</p>
+            <a href="#rooms" class="hero-btn">View Rooms</a>
+        </div>
+    </header>
+
+    <!-- ROOMS SECTION -->
+    <section class="container" id="rooms">
+        <h2 class="section-title">Our Rooms</h2>
+        <div class="room-grid">
+            <!-- Room 1 -->
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="room-img" alt="Deluxe Room">
+                <div class="room-info">
+                    <h3>Deluxe Room</h3>
+                    <p class="room-price">$120 / Night</p>
+                    <p>King size bed, City View, Free Wi-Fi, Breakfast included.</p>
+                    <button class="btn-book" onclick="prefillBooking('Deluxe Room')">Book This Room</button>
+                </div>
+            </div>
+            <!-- Room 2 -->
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1590490360182-f33d5e6a385c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="room-img" alt="Suite">
+                <div class="room-info">
+                    <h3>Executive Suite</h3>
+                    <p class="room-price">$250 / Night</p>
+                    <p>Living area, Ocean View, Jacuzzi, 24/7 Room Service.</p>
+                    <button class="btn-book" onclick="prefillBooking('Executive Suite')">Book This Room</button>
+                </div>
+            </div>
+            <!-- Room 3 -->
+            <div class="room-card">
+                <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="room-img" alt="Single Room">
+                <div class="room-info">
+                    <h3>Single Room</h3>
+                    <p class="room-price">$80 / Night</p>
+                    <p>Cozy single bed, Garden View, Work desk, Essentials.</p>
+                    <button class="btn-book" onclick="prefillBooking('Single Room')">Book This Room</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOKING SECTION -->
+    <section class="container" id="booking" style="background-color: #fff;">
+        <h2 class="section-title">Book Your Stay</h2>
+        <div class="booking-section">
+            <form id="bookingForm" onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="guestName" class="form-control" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select id="roomType" class="form-control">
+                        <option value="Single Room">Single Room ($80)</option>
+                        <option value="Deluxe Room">Deluxe Room ($120)</option>
+                        <option value="Executive Suite">Executive Suite ($250)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Check-In Date</label>
+                    <input type="date" id="checkIn" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label>Check-Out Date</label>
+                    <input type="date" id="checkOut" class="form-control" required>
+                </div>
+                <button type="submit" class="btn-book" style="background-color: var(--accent); color: var(--primary); font-weight: bold;">Confirm Booking</button>
+                <div id="bookingMsg" class="success-msg">Booking Confirmed Successfully!</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- MANAGE BOOKINGS SECTION (Hidden until logged in) -->
+    <section class="container" id="manage-section">
+        <h2 class="section-title">Manage Bookings</h2>
+        <div style="overflow-x: auto;">
+            <table class="booking-table">
+                <thead>
+                    <tr>
+                        <th>Booking ID</th>
+                        <th>Guest Name</th>
+                        <th>Room</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="bookingList">
+                    <!-- Bookings will appear here -->
+                </tbody>
+            </table>
+            <p id="no-bookings" style="text-align: center; margin-top: 20px;">No active bookings found.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="background: var(--secondary); color: white; padding: 2rem; text-align: center;">
+        <p>&copy; 2023 LuxeStay Hotel Management System. All rights reserved.</p>
+    </footer>
+
+    <!-- AUTH MODAL -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="toggleAuthModal()">&times;</span>
+            <h2 id="authTitle" style="color: var(--primary); margin-bottom: 20px;">Login</h2>
+            <form onsubmit="handleAuth(event)">
+                <div class="form-group">
+                    <input type="email" class="form-control" placeholder="Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="password" class="form-control" placeholder="Password" required>
+                </div>
+                <button type="submit" class="btn-book">Submit</button>
+            </form>
+            <p style="margin-top: 15px; font-size: 0.9rem;">
+                Don't have an account? <a href="#" style="color: var(--primary);" onclick="toggleAuthMode()">Toggle Login/Signup</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // State Management
+        let bookings = [];
+        let isLoggedIn = false;
+
+        // 1. Handle Navigation to Booking
+        function prefillBooking(roomName) {
+            document.getElementById('roomType').value = roomName;
+            document.getElementById('booking').scrollIntoView();
+        }
+
+        // 2. Handle Booking Submission
+        function handleBooking(e) {
+            e.preventDefault();
+
+            if (!isLoggedIn) {
+                alert("Please Login to book a room!");
+                toggleAuthModal();
+                return;
+            }
+
+            const name = document.getElementById('guestName').value;
+            const room = document.getElementById('roomType').value;
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+
+            // Simple Date Validation
+            if (new Date(checkIn) >= new Date(checkOut)) {
+                alert("Check-out date must be after check-in date.");
+                return;
+            }
+
+            const booking = {
+                id: Math.floor(Math.random() * 10000),
+                name,
+                room,
+                checkIn,
+                checkOut
+            };
+
+            bookings.push(booking);
+            renderBookings();
+            
+            // Show success message
+            const msg = document.getElementById('bookingMsg');
+            msg.style.display = 'block';
+            document.getElementById('bookingForm').reset();
+            
+            setTimeout(() => {
+                msg.style.display = 'none';
+                document.getElementById('manage-section').scrollIntoView();
+            }, 2000);
+        }
+
+        // 3. Render Bookings Table
+        function renderBookings() {
+            const tbody = document.getElementById('bookingList');
+            const noBookings = document.getElementById('no-bookings');
+            
+            tbody.innerHTML = '';
+
+            if (bookings.length === 0) {
+                noBookings.style.display = 'block';
+            } else {
+                noBookings.style.display = 'none';
+                bookings.forEach(b => {
+                    const row = `
+                        <tr>
+                            <td>#${b.id}</td>
+                            <td>${b.name}</td>
+                            <td>${b.room}</td>
+                            <td>${b.checkIn}</td>
+                            <td>${b.checkOut}</td>
+                            <td>
+                                <button class="btn-cancel" onclick="cancelBooking(${b.id})">
+                                    <i class="fas fa-trash"></i> Cancel
+                                </button>
+                            </td>
+                        </tr>
+                    `;
+                    tbody.innerHTML += row;
+                });
+            }
+        }
+
+        // 4. Cancel Booking
+        function cancelBooking(id) {
+            if (confirm("Are you sure you want to cancel this booking?")) {
+                bookings = bookings.filter(b => b.id !== id);
+                renderBookings();
+            }
+        }
+
+        // 5. Authentication Mock Logic
+        function toggleAuthModal() {
+            const modal = document.getElementById('authModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleAuth(e) {
+            e.preventDefault();
+            isLoggedIn = true;
+            
+            // UI Updates on Login
+            document.getElementById('authBtn').textContent = "Logout";
+            document.getElementById('authBtn').onclick = logout;
+            document.getElementById('nav-manage').style.display = 'block';
+            document.getElementById('manage-section').style.display = 'block';
+            
+            toggleAuthModal();
+            alert("Login Successful! You can now book rooms and manage bookings.");
+        }
+
+        function logout() {
+            isLoggedIn = false;
+            document.getElementById('authBtn').textContent = "Login / Signup";
+            document.getElementById('authBtn').onclick = toggleAuthModal;
+            document.getElementById('nav-manage').style.display = 'none';
+            document.getElementById('manage-section').style.display = 'none';
+            alert("Logged Out Successfully.");
+        }
+
+        function toggleAuthMode() {
+            const title = document.getElementById('authTitle');
+            if (title.innerText === "Login") {
+                title.innerText = "Sign Up";
+            } else {
+                title.innerText = "Login";
+            }
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('authModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>
